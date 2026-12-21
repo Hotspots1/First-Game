@@ -10,8 +10,24 @@ player = {
     "credits": 100,
     "score": 0
 }
-
-
+mission = {
+    "name": "Enemy Patrol",
+    "description": "Destroy 3 enemy spaceships.",
+    "target": 3,
+    "progress": 0,
+    "reward": 150,
+    "completed": False
+}
+def show_mission():
+    print("\n===== CURRENT MISSION =====")
+    print(f"Mission: {mission['name']}")
+    print(f"Objective: {mission['description']}")
+    print(f"Progress: {mission['progress']}/{mission['target']}")
+    
+    if mission["completed"]:
+        print("Mission Completed! 🎉")
+    else:
+        print("Mission In Progress... 🚀")
 def show_status():
     print("\n===== SPACESHIP STATUS =====")
     print(f"Commander: {player['name']}")
@@ -74,6 +90,16 @@ def battle():
                 print("🏆 Enemy spaceship destroyed!")
                 player["credits"] += 50
                 player["score"] += 25
+                
+                if not mission["completed"]:
+                    mission["progress"] += 1
+                    print(f"Mission progress: {mission['progress']}/{mission['target']}")
+                    
+                    if mission["progress"] >= mission["target"]:
+                        mission["completed"] = True
+                        player["credits"] += mission["reward"]
+                        print("🎉 Mission completed!")
+                        print(f"Bonus reward: {mission['reward']} credits")
                 break
 
             enemy_damage = random.randint(5, 15)
@@ -155,7 +181,7 @@ while True:
     print("3. Quit")
     print("4. Battle Enemy")
     print("5. Visit Space Station")
-    
+    print("6. View Mission")
 
     choice = input("Choose an action: ")
 
@@ -174,6 +200,9 @@ while True:
     
     elif choice == "5":
         space_station()
+    
+    elif choice == "6":
+        show_mission()
 
     else:
         print("Invalid choice!")
