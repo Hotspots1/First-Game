@@ -1,6 +1,7 @@
 
 import random
 
+# Player
 player = {
     "name": "Commander",
     "health": 100,
@@ -10,6 +11,7 @@ player = {
     "credits": 100,
     "score": 0
 }
+# Missions
 mission = {
     "name": "Enemy Patrol",
     "description": "Destroy 3 enemy spaceships.",
@@ -18,6 +20,14 @@ mission = {
     "reward": 150,
     "completed": False
 }
+# Planets
+planets = {
+    "1": {"name": "Mars", "description": "A dangerous radioactive desert planet.","reward": 50},
+    "2": {"name": "Europa", "description": "A frozen moon with hidden treasures but crowling with danger creatures.","reward": 75},
+    "3": {"name": "Titan", "description": "A mysterious moon with a thick atmosphere and hidden secrets.","reward": 100}  
+}
+
+
 def show_mission():
     print("\n===== CURRENT MISSION =====")
     print(f"Mission: {mission['name']}")
@@ -166,6 +176,31 @@ def space_station():
 
         else:
             print("Invalid choice!")
+# Planets exploration function
+def visit_planet():
+    print("\n===== AVAILABLE PLANETS =====")
+    
+    for key, planet in planets.items():
+        print(f"{key}. {planet['name']} - {planet['description']}")
+    
+    print("4. Return to Command Center")
+    
+    choice = input("\nChoose a planet to explore: ")
+    
+    if choice == "4":
+        print("Returning to Command Center...")
+        return
+    elif choice in planets:
+        selected_planet = planets[choice]
+        print(f"\n🚀 Traveling to {selected_planet['name']}...")
+        print("You have successfully landed!")
+        
+        player["credits"] += selected_planet["reward"]
+        
+        print(f" You discovered {selected_planet['reward']} credits!")
+        print(f" Total Credits: {player['credits']}")
+    else:
+        print("Invalid planet selection!")
 
 # MAIN MENU
 
@@ -181,7 +216,8 @@ while True:
     print("3. Visit Space Station")
     print("4. View Mission")
     print("5. Spaceship Status")
-    print("6. Quit Game")
+    print("6. Explore Planets")
+    print("7. Quit Game")
 
     choice = input("Choose your action: ")
 
@@ -201,6 +237,9 @@ while True:
         show_status()
     
     elif choice == "6":
+        visit_planet()
+    
+    elif choice == "7":
         print("Exiting game. Goodbye!")
         break
 
