@@ -1,5 +1,6 @@
 
 import random
+import json
 
 # Player
 player = {
@@ -26,8 +27,31 @@ planets = {
     "2": {"name": "Europa", "description": "A frozen moon with hidden treasures but crowling with danger creatures.","reward": 75},
     "3": {"name": "Titan", "description": "A mysterious moon with a thick atmosphere and hidden secrets.","reward": 100}  
 }
-
-
+# Save Game
+def save_game():
+    save_data = {
+        "player": player,
+        "mission": mission
+    }
+    with open("savegame.json", "w") as file:
+        json.dump(save_data, file, indent=4)
+        
+    print("Game saved successfully!")
+    
+# Load Game
+def load_game():
+    global player, mission
+    
+    try:
+        with open("savegame.json", "r") as file:
+            save_data = json.load(file)
+        player = save_data["player"]
+        mission = save_data["mission"]
+        print("Saved game loaded successfully!")
+            
+    except FileNotFoundError:
+        print("No saved game found.")
+        
 def show_mission():
     print("\n===== CURRENT MISSION =====")
     print(f"Mission: {mission['name']}")
@@ -201,6 +225,7 @@ def visit_planet():
         print(f" Total Credits: {player['credits']}")
     else:
         print("Invalid planet selection!")
+load_game()
 
 # MAIN MENU
 
@@ -240,6 +265,7 @@ while True:
         visit_planet()
     
     elif choice == "7":
+        save_game()
         print("Exiting game. Goodbye!")
         break
 
