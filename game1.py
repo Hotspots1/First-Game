@@ -92,6 +92,55 @@ def battle():
         print("☠️ Your spaceship has been destroyed!")
 
 
+def space_station():
+    while True:
+        print("\n===== SPACE STATION =====")
+        print(f"Credits: {player['credits']}")
+        print("1. Buy Fuel (+20) - 20 credits")
+        print("2. Buy Ammo (+5) - 15 credits")
+        print("3. Repair Health (+20) - 25 credits")
+        print("4. Leave Station")
+
+        choice = input("Choose an option: ")
+
+        if choice == "1":
+            if player["credits"] >= 20:
+                if player["fuel"] >= 100:
+                    print("Fuel tank is already full!")
+                else:
+                    player["credits"] -= 20
+                    player["fuel"] = min(100, player["fuel"] + 20)
+                    print("Fuel purchased!")
+
+            else:
+                print("Not enough credits!")
+
+        elif choice == "2":
+            if player["credits"] >= 15:
+                player["credits"] -= 15
+                player["ammo"] += 5
+                print("Ammo purchased!")
+            else:
+                print("Not enough credits!")
+
+        elif choice == "3":
+            if player["credits"] >= 25:
+                if player["health"] >= 100:
+                    print("Health is already full!")
+                else:
+                    player["credits"] -= 25
+                    player["health"] = min(100, player["health"] + 20)
+                    print("Health repaired!")
+            else:
+                print("Not enough credits!")
+
+        elif choice == "4":
+            print("Leaving space station...")
+            break
+
+        else:
+            print("Invalid choice!")
+
 # MAIN MENU
 
 print("🚀 SPACE COMMANDER")
@@ -105,6 +154,8 @@ while True:
     print("2. View Status")
     print("3. Quit")
     print("4. Battle Enemy")
+    print("5. Visit Space Station")
+    
 
     choice = input("Choose an action: ")
 
@@ -120,6 +171,9 @@ while True:
 
     elif choice == "4":
         battle()
+    
+    elif choice == "5":
+        space_station()
 
     else:
         print("Invalid choice!")
