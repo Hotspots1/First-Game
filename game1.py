@@ -175,34 +175,34 @@ print("Your adventure begins!")
 show_status()
 
 while True:
-    print("\n===== SPACE COMMANDER =====")
-    print("1. Explore")
-    print("2. View Status")
-    print("3. Quit")
-    print("4. Battle Enemy")
-    print("5. Visit Space Station")
-    print("6. View Mission")
+    print("\n===== COMMAND CENTER =====")
+    print("1. Explore space")
+    print("2. Battle Enemy")
+    print("3. Visit Space Station")
+    print("4. View Mission")
+    print("5. Spaceship Status")
+    print("6. Quit Game")
 
-    choice = input("Choose an action: ")
+    choice = input("Choose your action: ")
 
     if choice == "1":
         explore()
 
     elif choice == "2":
-        show_status()
+        battle()
 
     elif choice == "3":
-        print("👋 Mission ended. Goodbye, Commander!")
-        break
+        space_station()
 
     elif choice == "4":
-        battle()
+        show_mission()
     
     elif choice == "5":
-        space_station()
+        show_status()
     
     elif choice == "6":
-        show_mission()
+        print("Exiting game. Goodbye!")
+        break
 
     else:
         print("Invalid choice!")
